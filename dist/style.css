@@ -49,3 +49,25 @@ main {transition:margin-left 220ms ease}
 .rally .outcome {border-left:3px solid var(--mint);padding-left:15px;margin:18px 0}
 #lesson-game {margin-top:12px}
 @media(prefers-reduced-motion:no-preference){.rally,.outcome {animation:reveal-panel 200ms ease-out}}
+html {scrollbar-gutter:stable}
+body {overflow-wrap:break-word}
+main {min-width:0}
+#page,.top {width:100%;max-width:76rem;margin-inline:auto}
+.grid>* ,.row>* ,.nav-tools,.hero .copy {min-width:0}
+dialog {width:min(42.5rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto}
+button,input,select {max-width:100%}
+.rally {width:min(100%,48rem)}
+@media(min-width:1100px){main{max-width:none;padding-inline:clamp(2rem,4vw,6rem)}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){
+  html{scrollbar-gutter:auto}
+  main{padding-inline:clamp(12px,4vw,22px)}
+  .top{gap:6px}.top .breadcrumb{display:none}
+  #workspace-nav{max-height:calc(100dvh - 78px);overflow-y:auto}
+  #workspace-nav nav button,#nav-toggle,.theme,.answers button{min-height:44px}
+  .hero,.card,.rally,dialog{padding:clamp(16px,5vw,24px)}
+  .hero h1,.studyhead h1{font-size:clamp(30px,8vw,44px)}
+  .sectionhead,.cardfoot,.rally .row{flex-wrap:wrap}
+  .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+}
+@media(max-width:360px){.item{grid-template-columns:1fr}.rally select{min-width:0;width:100%}}
