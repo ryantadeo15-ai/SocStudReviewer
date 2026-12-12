@@ -1,0 +1,108 @@
+:root {
+  --depth-top: #314844;
+  --depth-face: #202e2d;
+  --depth-edge: #101a19;
+  --depth-highlight: #ffffff25;
+  --depth-shadow: #02090a66;
+  --cover: #3c6860;
+  --pages: #c7d0b9;
+}
+
+:root[data-theme="light"] {
+  --depth-top: #f5fbf5;
+  --depth-face: #e3eee7;
+  --depth-edge: #a4bcb1;
+  --depth-highlight: #ffffffd9;
+  --depth-shadow: #28544730;
+  --cover: #375d55;
+  --pages: #fff9dd;
+}
+
+#workspace-nav, .top, .hero, .card, .item, .rally, dialog {
+  background: linear-gradient(158deg, var(--depth-top), var(--depth-face) 79%);
+  border: 1px solid var(--rim);
+  box-shadow: inset 0 1px var(--depth-highlight), 0 4px var(--depth-edge), 0 10px 22px var(--depth-shadow);
+}
+#workspace-nav { border-radius: 0 15px 15px 0; }
+.top { margin-top: 12px; padding: 12px 15px; border-radius: 12px; }
+.grid, .items { gap: 14px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.hero .copy { z-index: 1; }
+.hero, .card, .item, .rally { margin-bottom: 4px; }
+.card, .item { min-height: 58px; }
+.primary, .secondary, #nav-toggle, .theme, .answers button, #workspace-nav button.active {
+  border: 1px solid var(--rim);
+  box-shadow: inset 0 1px var(--depth-highlight), 0 3px var(--depth-edge);
+}
+.primary { border-color: var(--mint); }
+.answers button { margin-bottom: 12px; }
+.answers .correct { border-color: var(--mint); }
+.search, .rally select, .meter {
+  background: var(--panel);
+  box-shadow: inset 0 2px 4px var(--depth-shadow);
+}
+#lessonBody h2 { padding-right: 32px; }
+.desk-scene {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  perspective: 650px;
+}
+.book-model {
+  --book-depth: 23px;
+  position: relative;
+  width: clamp(104px, 15vw, 192px);
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transform: rotateX(24deg) rotateY(-29deg) rotateZ(-9deg);
+}
+.book-model > * { position: absolute; }
+.book-cover {
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  transform: translateZ(var(--book-depth));
+  background: linear-gradient(135deg, #ffffff22, transparent 60%), var(--cover);
+  color: #f7ffee;
+  border: 1px solid #ffffff54;
+  border-radius: 4px 9px 9px 4px;
+  box-shadow: inset 0 0 0 7px #eaffdf20, inset 0 0 0 8px #0b272849;
+  font: 600 clamp(16px, 2.7vw, 33px)/1 "Segoe UI", sans-serif;
+}
+.book-cover i { width: 35%; border-top: 1px solid #f7ffee9c; }
+.book-pages, .book-spine {
+  top: 0;
+  height: 100%;
+  width: var(--book-depth);
+}
+.book-pages { left: 100%; transform-origin: left; transform: rotateY(-90deg); }
+.book-spine { right: 100%; transform-origin: right; transform: rotateY(90deg); background: #214942; }
+.book-edge {
+  top: 100%;
+  width: 100%;
+  height: var(--book-depth);
+  transform-origin: top;
+  transform: rotateX(90deg);
+}
+.book-edge, .book-pages {
+  background: repeating-linear-gradient(90deg, #26432e24 0 1px, transparent 1px 3px), var(--pages);
+}
+.book-edge { background: repeating-linear-gradient(0deg, #26432e24 0 1px, transparent 1px 3px), var(--pages); }
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .book-model { transition: transform 440ms ease; }
+  .desk-scene:hover .book-model { transform: rotateX(13deg) rotateY(-13deg) rotateZ(-4deg); }
+  .card:hover, .item:hover { transform: translateY(-3px); box-shadow: inset 0 1px var(--depth-highlight), 0 7px var(--depth-edge), 0 14px 24px var(--depth-shadow); }
+}
+@media (max-width:650px) {
+  #workspace-nav { border-radius: 12px; top: 72px; }
+  main .top { margin-top: 4px; }
+  .hero { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .desk-scene { min-height: 116px; justify-items: end; padding-right: 17px; }
+  .book-model { width: 80px; --book-depth: 14px; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  #workspace-nav,.top,.hero,.card,.item,.rally,dialog { backdrop-filter:none; }
+}
