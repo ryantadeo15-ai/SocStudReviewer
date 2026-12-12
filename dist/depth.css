@@ -1,20 +1,48 @@
 :root {
-  --depth-top: #314844;
-  --depth-face: #202e2d;
-  --depth-edge: #101a19;
+  --bg: #210e17;
+  --panel: #321520;
+  --side: #381824;
+  --line: #89505e;
+  --ink: #fff7ef;
+  --muted: #ecd0d7;
+  --mint: #ffd581;
+  --solid: #ffd581;
+  --on-solid: #32101d;
+  --hover: #672a40;
+  --glass: #481d2ccc;
+  --rim: #efbc6547;
+  --wash-a: #63213c;
+  --wash-b: #51331a;
+  --depth-top: #572136;
+  --depth-face: #331520;
+  --depth-edge: #1b090f;
   --depth-highlight: #ffffff25;
-  --depth-shadow: #02090a66;
-  --cover: #3c6860;
-  --pages: #c7d0b9;
+  --depth-shadow: #16050c66;
+  --cover: #802443;
+  --pages: #e9d19e;
 }
 
 :root[data-theme="light"] {
-  --depth-top: #f5fbf5;
-  --depth-face: #e3eee7;
-  --depth-edge: #a4bcb1;
+  --bg: #fff7ea;
+  --panel: #fffaf1;
+  --side: #fff3e0;
+  --line: #be9299;
+  --ink: #391323;
+  --muted: #68464d;
+  --mint: #80203e;
+  --solid: #791d3c;
+  --on-solid: #fff6dd;
+  --hover: #f8dfbc;
+  --glass: #fff7e9cc;
+  --rim: #8c572e55;
+  --wash-a: #f4d9a5;
+  --wash-b: #f4d1d8;
+  --depth-top: #fff9ed;
+  --depth-face: #f5e5da;
+  --depth-edge: #bb939c;
   --depth-highlight: #ffffffd9;
-  --depth-shadow: #28544730;
-  --cover: #375d55;
+  --depth-shadow: #63213730;
+  --cover: #791d3c;
   --pages: #fff9dd;
 }
 
@@ -68,7 +96,7 @@
   color: #f7ffee;
   border: 1px solid #ffffff54;
   border-radius: 4px 9px 9px 4px;
-  box-shadow: inset 0 0 0 7px #eaffdf20, inset 0 0 0 8px #0b272849;
+  box-shadow: inset 0 0 0 7px #ffc65b55, inset 0 0 0 8px #460d2849;
   font: 600 clamp(16px, 2.7vw, 33px)/1 "Segoe UI", sans-serif;
 }
 .book-cover i { width: 35%; border-top: 1px solid #f7ffee9c; }
@@ -78,7 +106,7 @@
   width: var(--book-depth);
 }
 .book-pages { left: 100%; transform-origin: left; transform: rotateY(-90deg); }
-.book-spine { right: 100%; transform-origin: right; transform: rotateY(90deg); background: #214942; }
+.book-spine { right: 100%; transform-origin: right; transform: rotateY(90deg); background: #461026; }
 .book-edge {
   top: 100%;
   width: 100%;
@@ -87,9 +115,9 @@
   transform: rotateX(90deg);
 }
 .book-edge, .book-pages {
-  background: repeating-linear-gradient(90deg, #26432e24 0 1px, transparent 1px 3px), var(--pages);
+  background: repeating-linear-gradient(90deg, #74411f24 0 1px, transparent 1px 3px), var(--pages);
 }
-.book-edge { background: repeating-linear-gradient(0deg, #26432e24 0 1px, transparent 1px 3px), var(--pages); }
+.book-edge { background: repeating-linear-gradient(0deg, #74411f24 0 1px, transparent 1px 3px), var(--pages); }
 
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .book-model { transition: transform 440ms ease; }
